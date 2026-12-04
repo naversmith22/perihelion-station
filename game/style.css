@@ -1,0 +1,141 @@
+/* Perihelion Station — deep-space UI: near-black panels, hairline borders,
+   one gold accent for the things that matter (cores, reactor, warnings). */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #05070f;
+  color: #e8ecff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 8px 14px;
+  background: #0a0e22;
+  border-bottom: 1px solid #232a4d;
+}
+#brand { font-size: 19px; font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; }
+#resources { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+.res {
+  background: #111736; border: 1px solid #2a3468; border-radius: 20px;
+  padding: 3px 11px; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.res b { color: #fff; }
+.res.warn { border-color: #ff8a7a; color: #ffb3a6; }
+#clockbox { text-align: right; min-width: 190px; }
+#dateline { font-weight: 700; font-variant-numeric: tabular-nums; }
+#clockbar { height: 5px; background: #1a2145; border-radius: 3px; margin: 4px 0 6px; overflow: hidden; }
+#clockfill { height: 100%; width: 0; background: #ffd166; transition: width 0.2s linear; }
+#speeds button {
+  background: #111736; color: #e8ecff; border: 1px solid #2a3468; border-radius: 6px;
+  padding: 3px 9px; margin-left: 4px; cursor: pointer; font-size: 13px;
+}
+#speeds button.on { background: #ffd166; color: #141126; border-color: #ffd166; font-weight: 700; }
+
+main { display: flex; gap: 0; align-items: stretch; }
+aside {
+  width: 262px; padding: 12px 14px; background: #080b1c;
+  display: flex; flex-direction: column; min-height: calc(100vh - 57px);
+}
+#left { border-right: 1px solid #232a4d; }
+#right { border-left: 1px solid #232a4d; width: 292px; }
+aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; color: #93a3dd; margin: 14px 0 8px; }
+aside h2:first-child { margin-top: 0; }
+
+#cores { display: flex; align-items: center; gap: 5px; font-size: 20px; }
+.corepip { color: #333c66; }
+.corepip.on { color: #ffd166; text-shadow: 0 0 10px rgba(255, 209, 102, 0.7); }
+.corelabel { font-size: 12px; color: #93a3dd; margin-left: 4px; }
+#goalstatus { color: #c6cffb; font-size: 13px; margin: 6px 0 4px; }
+
+#actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+#actions button, #banner button, #startbtn {
+  background: #1b2450; color: #eef1ff; border: 1px solid #3a4785; border-radius: 7px;
+  padding: 7px 11px; cursor: pointer; font-size: 13px; font-weight: 600;
+}
+#actions button:hover:not(:disabled), #banner button:hover, #startbtn:hover { background: #27336e; }
+#actions button:disabled { opacity: 0.4; cursor: default; }
+
+#modules { display: flex; flex-direction: column; gap: 6px; }
+.modcard {
+  display: flex; align-items: center; gap: 9px; text-align: left;
+  background: #0d1230; color: #e8ecff; border: 1px solid #2a3468; border-radius: 8px;
+  padding: 7px 10px; cursor: pointer; font-size: 13px;
+}
+.modcard:hover:not(:disabled) { border-color: #ffd166; }
+.modcard:disabled { opacity: 0.55; cursor: default; }
+.modcard.built { border-color: #4caf7d; background: #0c1f1a; }
+.modcard.building { border-color: #ffd166; }
+.modcard.locked { border-style: dashed; }
+.modicon { font-size: 17px; }
+.modname { font-weight: 700; flex: 1; }
+.modstatus { font-size: 11px; color: #93a3dd; font-variant-numeric: tabular-nums; }
+.modcard.built .modstatus { color: #7fe3ae; font-weight: 700; }
+
+#research { display: flex; flex-direction: column; gap: 6px; }
+.rescard {
+  display: flex; justify-content: space-between; text-align: left;
+  background: #0d1230; color: #e8ecff; border: 1px solid #2a3468; border-radius: 8px;
+  padding: 6px 10px; cursor: pointer; font-size: 12.5px;
+}
+.rescard span { color: #93a3dd; font-size: 11px; }
+.rescard.built { border-color: #4caf7d; }
+.rescard:disabled { opacity: 0.55; cursor: default; }
+
+#stage { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; padding: 10px; background: #04060f; }
+#map { width: 100%; max-width: 1080px; aspect-ratio: 3 / 2; border: 1px solid #232a4d; border-radius: 10px; cursor: crosshair; }
+#hint { color: #93a3dd; font-size: 12.5px; margin-top: 8px; text-align: center; }
+#banner {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(8, 11, 28, 0.94); border: 1px solid #3a4785; border-radius: 14px;
+  padding: 22px 30px; text-align: center; display: none; max-width: 520px; z-index: 5;
+}
+#banner.show { display: block; }
+#banner.win { border-color: #ffd166; box-shadow: 0 0 40px rgba(255, 209, 102, 0.25); }
+#banner.lose { border-color: #ff8a7a; }
+#banner h2 { margin: 0 0 8px; font-size: 24px; }
+
+#planetinfo { background: #0d1230; border: 1px solid #2a3468; border-radius: 9px; padding: 10px 12px; }
+#planetinfo h3 { margin: 0 0 5px; font-size: 15px; }
+#planetinfo p { margin: 4px 0; font-size: 12.5px; color: #c6cffb; line-height: 1.45; }
+#planetinfo .pstats { color: #93a3dd; font-size: 11.5px; }
+
+#crewlist { list-style: none; margin: 0; padding: 0; }
+#crewlist li { padding: 6px 8px; border-bottom: 1px solid #1a2145; font-size: 13px; }
+#crewlist li.dead { opacity: 0.45; text-decoration: line-through; }
+#crewlist .role { color: #93a3dd; font-size: 11.5px; }
+#crewlist .morale { float: right; color: #ff8fa3; font-size: 11px; }
+#crewlist .trait { color: #8d9bd8; font-size: 11.5px; margin-top: 2px; }
+
+#loglist {
+  list-style: none; margin: 0; padding: 8px 10px; flex: 1; overflow-y: auto;
+  background: #060918; border: 1px solid #1a2145; border-radius: 9px;
+  font-size: 12px; line-height: 1.5; max-height: 46vh;
+}
+#loglist li { margin-bottom: 4px; color: #c6cffb; }
+#loglist .logsol { color: #5f6fb8; font-weight: 700; font-size: 10.5px; margin-right: 3px; }
+#loglist .log-discovery { color: #aee7ff; }
+#loglist .log-core { color: #ffd166; font-weight: 700; }
+#loglist .log-danger, #loglist .log-death { color: #ff9d8f; }
+#loglist .log-build { color: #7fe3ae; }
+#loglist .log-win { color: #ffd166; font-weight: 800; }
+
+#title {
+  position: fixed; inset: 0; background: rgba(3, 5, 14, 0.88); z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+}
+#title.hidden { display: none; }
+.titlecard {
+  max-width: 620px; margin: 20px; padding: 30px 36px; text-align: center;
+  background: #0a0e24; border: 1px solid #3a4785; border-radius: 16px;
+  box-shadow: 0 0 60px rgba(80, 110, 255, 0.18);
+}
+.titlecard h1 { margin: 0 0 6px; font-size: 32px; }
+.titlecard .tag { color: #ffd166; font-weight: 600; line-height: 1.5; }
+.titlecard p { color: #c6cffb; line-height: 1.55; font-size: 14px; }
+.titlecard .how { text-align: left; font-size: 13px; }
+#startbtn { font-size: 16px; padding: 11px 26px; margin-top: 10px; background: #ffd166; color: #141126; border-color: #ffd166; }
+#startbtn:hover { background: #ffdc8a; }
+.titlecard .keys { color: #5f6fb8; font-size: 11.5px; margin-top: 12px; }

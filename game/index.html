@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<title>Perihelion Station — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">🪐 Perihelion Station</div>
+  <div id="resources"></div>
+  <div id="clockbox">
+    <div id="dateline">Sol 1 / 30</div>
+    <div id="clockbar"><div id="clockfill"></div></div>
+    <div id="speeds">
+      <button data-speed="0" title="Pause (1)">⏸</button>
+      <button data-speed="1" class="on" title="Normal speed (2)">▶</button>
+      <button data-speed="3" title="Fast (3)">⏩</button>
+      <button id="soundbtn" title="Sound on/off">🔊</button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside id="left">
+    <h2>Mission</h2>
+    <div id="cores"></div>
+    <p id="goalstatus">Grow the station, recover 3 cores, light the reactor.</p>
+    <div id="actions"></div>
+    <h2>Station modules</h2>
+    <div id="modules"></div>
+    <h2>Research</h2>
+    <div id="research"></div>
+  </aside>
+  <section id="stage">
+    <canvas id="map" width="960" height="640"></canvas>
+    <div id="banner"></div>
+    <div id="hint">Click a planet to fly there.</div>
+  </section>
+  <aside id="right">
+    <div id="planetinfo"></div>
+    <h2>Crew</h2>
+    <ul id="crewlist"></ul>
+    <h2>Discovery log</h2>
+    <ul id="loglist"></ul>
+  </aside>
+</main>
+<div id="title">
+  <div class="titlecard">
+    <h1>🪐 Perihelion Station</h1>
+    <p class="tag">Thirty sols. Eight uncharted worlds. Three anomaly cores.<br>
+    One reactor between your crew and the dark.</p>
+    <p>Command the survey ship <b>Meridian</b> across a fog-covered star map. Land rovers,
+    mine alloys and water ice, read the ruins of whoever came before — and build
+    Perihelion Station into a home that can survive the dust storm of Sols 22–28.</p>
+    <p class="how"><b>How to play:</b> click a planet to fly there, or click deep space to explore.
+    <b>Scan</b> charts the sectors around you. Land a rover, gather ◆ alloys, ❄ ice and ✦ data,
+    return to the lander to lift off. Spend alloys on station modules at home.
+    Recover the 3 ⬢ anomaly cores and build the <b>Reactor</b> before Sol 30 ends —
+    and never let the oxygen hit zero.</p>
+    <button id="startbtn">▶ Begin mission</button>
+    <p class="keys">Keys: Space scan · L land/liftoff · H home · WASD rover · 1/2/3 speed</p>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
